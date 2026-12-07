@@ -1,0 +1,82 @@
+# Lokaler BOPTEST-Server für unsere Notebooks: http://127.0.0.1:8000
+#   Start:  docker compose up
+#   Ende:   docker compose down
+# Quelle: ibpsa/project1-boptest, Commit cd83b213, nur Testfall bestest_hydronic_heat_pump.
+# Die Zugangsdaten sind die Platzhalter aus BOPTEST und gelten nur lokal.
+name: boptest
+
+x-umgebung: &umgebung
+  NODE_ENV: production
+  BOPTEST_TIMEOUT: "900"                # Sekunden ohne Anfrage, bis ein Test endet
+  BOPTEST_LOGLEVEL: INFO
+  BOPTEST_REDIS_HOST: redis
+  BOPTEST_INTERNAL_S3_URL: http://minio:9000
+  BOPTEST_PUBLIC_S3_URL: http://minio:9000
+  BOPTEST_S3_BUCKET: boptest
+  BOPTEST_REGION: us-west-1
+  BOPTEST_SERVER: http://web:8000
+  BOPTEST_DASHBOARD_SERVER: https://dashboard.boptest.net/
+  AWS_ACCESS_KEY_ID: xxxxxxxxxxxxxxxxxxxx
+  AWS_SECRET_ACCESS_KEY: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+services:
+  web:                                  # API, mit der die Notebooks sprechen
+    build:
+      context: ./boptest
+      dockerfile: service/web/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      <<: *umgebung
+      BOPTEST_USE_TEST_USERS: "true"
+      BOPTEST_TEST_USERNAME: canary
+      BOPTEST_TEST_KEY: canarykey
+      BOPTEST_TEST_PRIVILEGED_USERNAME: crusader
+      BOPTEST_TEST_PRIVILEGED_KEY: crusaderkey
+    depends_on: [redis, worker, mc]
+
+  worker:                               # rechnet die Simulation, 1 Test pro Worker
+    build:
+      context: ./boptest
+      dockerfile: service/worker/Dockerfile
+    deploy:
+      replicas: 2
+    environment: *umgebung
+    depends_on: [redis, mc]
+
+  provision:                            # lädt den Testfall hoch und beendet sich dann
+    build: ./boptest/service/provision
+    environment:
+      <<: *umgebung
+      BOPTEST_DASHBOARD_API_KEY: crusaderkey
+    volumes:
+      - ./boptest:/usr/src/boptest:ro
+    depends_on: [web]
+
+  redis:
+    image: docker.io/library/redis:latest
+
+  minio:                                # Dateispeicher
+    build:
+      context: ./boptest
+      dockerfile: service/minio/Dockerfile.minio
+    entrypoint: ["minio", "server", "/data"]
+    environment:
+      MINIO_ROOT_USER: user
+      MINIO_ROOT_PASSWORD: password
+
+  mc:                                   # richtet den Dateispeicher ein und beendet sich dann
+    build:
+      context: ./boptest
+      dockerfile: service/minio/Dockerfile.mc
+    entrypoint: >
+      /bin/sh -c "
+      sleep 5;
+      /usr/bin/mc config host add myminio http://minio:9000 user password;
+      /usr/bin/mc mb myminio/boptest;
+      /usr/bin/mc anonymous set public myminio/boptest;
+      /usr/bin/mc anonymous set download myminio/boptest/testcases;
+      /usr/bin/mc anonymous set download myminio/boptest/tests;
+      /usr/bin/mc admin user svcacct add --access-key xxxxxxxxxxxxxxxxxxxx --secret-key xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx myminio user;
+      "
+    depends_on: [minio]

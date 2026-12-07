@@ -29,7 +29,7 @@ Stand: 23.11.2026
 
 > **Hinweis:** Das Original-Tutorial ist für Python 3.10, gymnasium 0.28.1,
 > stable-baselines3 2.0.0, pandas 2.0.3, numpy 1.25.0 und BOPTEST v0.8.0 geschrieben
-> (siehe `boptestGymService/environment.yml`). Mit den neueren Versionen oben sind die
+> (siehe `environment.yml` im Original-Repo von BOPTEST-Gym). Mit den neueren Versionen oben sind die
 > Anpassungen aus Abschnitt 3 und 4 nötig.
 
 ---
@@ -41,37 +41,44 @@ Der öffentliche Server `https://api.boptest.net` ist nicht nutzbar: Sein HTTPS-
 ist seit 26.10.2026 abgelaufen (Stand 21.11.2026). BOPTEST läuft daher lokal in Docker.
 
 ### 2.2 BOPTEST-Server
-1. Docker Desktop installieren (Option „Use WSL 2“), neu starten, Docker Desktop öffnen.
-2. BOPTEST herunterladen (nicht in einen OneDrive-Ordner):
-   ```
-   cd C:\Users\<name>
-   git clone https://github.com/ibpsa/project1-boptest.git
-   cd project1-boptest
-   git checkout cd83b213
-   ```
-3. Starten (erster Start dauert einige Minuten, Terminal offen lassen):
-   ```
-   docker compose up web worker provision --scale worker=2
-   ```
-   Bereit, sobald `Server listening at http://localhost:8000` und
-   `provision-1 exited with code 0` erscheinen.
-4. Prüfen im Browser: http://127.0.0.1:8000/version
+Alles Nötige liegt im Repo: `docker-compose.yml` und der Ordner `boptest/` (BOPTEST, Commit
+`cd83b213`, reduziert auf den Server und den Testfall `bestest_hydronic_heat_pump`).
+Es muss nichts geklont werden.
 
-> `docker compose` muss **im Ordner `project1-boptest`** ausgeführt werden, sonst kommt
-> `no configuration file provided: not found`.
+1. Docker Desktop (Windows: Option „Use WSL 2“) oder Rancher Desktop installieren und starten.
+2. Im Projektordner starten (der erste Start baut die Images und dauert, Terminal offen lassen):
+   ```
+   docker compose up
+   ```
+   Bereit, sobald `provision-1 exited with code 0` erscheint.
+3. Prüfen im Browser: http://127.0.0.1:8000/version
+
+Es laufen 2 Worker, also 2 Tests gleichzeitig. Andere Anzahl: `docker compose up --scale worker=1`.
+
+> Wer BOPTEST noch aus einem eigenen Ordner `project1-boptest` laufen hat: dort zuerst
+> `docker compose down`, sonst ist Port 8000 belegt.
 
 ### 2.3 BOPTEST-Gym
-Einmalig im Projektordner (Ordnername `boptestGymService` beibehalten):
-```
-git clone -b v0.8.0 --depth 1 https://github.com/ibpsa/project1-boptest-gym.git boptestGymService
-```
-Danach die Anpassungen aus **Abschnitt 3** einspielen.
+Liegt fertig angepasst im Repo (`boptestGymService/`, Tag `v0.8.0` plus die Änderungen aus
+**Abschnitt 3**), reduziert auf die Dateien, die unsere Notebooks brauchen: Umgebung,
+Plot-Hilfen, KPIs der zwei DQN-Vergleichsagenten und Lizenz. Beispiele, Tests und
+vortrainierte Modelle stehen im
+[Original-Repo](https://github.com/ibpsa/project1-boptest-gym/tree/v0.8.0).
+Es muss nichts mehr geklont oder geändert werden. Den Ordnernamen beibehalten.
+
+> **Wer dort noch einen eigenen Klon hat:** den Ordner vor dem nächsten `git pull` aus dem
+> Projekt herausschieben, sonst kann es Konflikte geben.
 
 ### 2.4 Python-Umgebung
 Im Projektordner:
 ```
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install ipykernel requests pandas matplotlib scipy gymnasium stable-baselines3
+```
+macOS/Linux:
+```
+python3.12 -m venv .venv
+.venv/bin/python -m pip install ipykernel requests pandas matplotlib scipy gymnasium stable-baselines3
 ```
 Für exakt dieselben Versionen die Versionsnummern aus Abschnitt 1 anhängen, z. B.
 `pandas==3.1.1`.
@@ -84,6 +91,8 @@ In VS Code: **Select Kernel → Python Environments → .venv**.
 ---
 
 ## 3. Anpassungen an BOPTEST-Gym (`boptestGymService`)
+
+Diese Änderungen sind im Repo bereits enthalten und hier nur dokumentiert.
 
 ### 3.1 `boptestGymEnv.py`, Zeile 468–469: `random.randint` mit ganzen Zahlen
 **Grund:** Ab Python 3.12 akzeptiert `random.randint` keine Kommazahlen mehr.
@@ -118,7 +127,7 @@ df['time'][-1]                        df['time'].iloc[-1]
 |---|---|---|
 | Erste Code-Zelle und DQN-Zelle (Exercise 4) | `url = 'http://127.0.0.1:8000'` | Lokaler Server statt `api.boptest.net` |
 | Zelle `!pip install stable-baselines3==2.0.0 numpy==1.24.4` | **nicht ausführen** | Pakete kommen aus der `.venv` (Abschnitt 2.4); numpy 1.24.4 gibt es nicht für Python 3.12 |
-| Klon-Zelle (`!rm -rf … git clone -b boptest-gym-service …`) | entfernt | BOPTEST-Gym wird einmalig per Terminal geklont (Abschnitt 2.3); der Branch `boptest-gym-service` ist veraltet |
+| Klon-Zelle (`!rm -rf … git clone -b boptest-gym-service …`) | entfernt | BOPTEST-Gym liegt im Repo (Abschnitt 2.3); der Branch `boptest-gym-service` ist veraltet |
 | Alle `env.stop()` auf einer gewrappten Umgebung | `env.unwrapped.stop()` | Ab gymnasium 1.0 reichen Wrapper unbekannte Methoden nicht mehr an die innere Umgebung weiter |
 | Alle `env.get_kpis()` auf einer gewrappten Umgebung | `env.unwrapped.get_kpis()` | wie oben |
 
@@ -131,7 +140,7 @@ df['time'][-1]                        df['time'].iloc[-1]
 
 **Arbeitsablauf**
 1. Docker Desktop öffnen.
-2. Im Ordner `project1-boptest`: `docker compose up web worker provision --scale worker=2`
+2. Im Projektordner: `docker compose up`
 3. Notebook von oben ausführen.
 4. Ende: Test stoppen, dann im BOPTEST-Terminal Strg+C und `docker compose down`.
 
