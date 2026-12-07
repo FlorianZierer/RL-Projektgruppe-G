@@ -46,12 +46,18 @@ Alles Nötige liegt im Repo: `docker-compose.yml` und der Ordner `boptest/` (BOP
 Es muss nichts geklont werden.
 
 1. Docker Desktop (Windows: Option „Use WSL 2“) oder Rancher Desktop installieren und starten.
-2. Im Projektordner starten (der erste Start baut die Images und dauert, Terminal offen lassen):
+2. Im Projektordner starten (der erste Start lädt die fertigen Images herunter, Terminal offen lassen):
    ```
    docker compose up
    ```
    Bereit, sobald `provision-1 exited with code 0` erscheint.
 3. Prüfen im Browser: http://127.0.0.1:8000/version
+
+> Docker braucht etwa 4 GB RAM (Docker Desktop: Settings → Resources, Rancher Desktop:
+> Preferences → Virtual Machine). Baut Docker die Images selbst, statt sie herunterzuladen,
+> fehlt der Zugriff auf die Images bei GitHub.
+> Mac mit Apple-Chip: Der Worker läuft emuliert und rechnet langsamer. Startet er in Rancher
+> mit `rosetta error` nicht, dort Rosetta ausschalten.
 
 Es laufen 2 Worker, also 2 Tests gleichzeitig. Andere Anzahl: `docker compose up --scale worker=1`.
 

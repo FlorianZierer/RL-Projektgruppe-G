@@ -1,6 +1,8 @@
 # Lokaler BOPTEST-Server für unsere Notebooks: http://127.0.0.1:8000
 #   Start:  docker compose up
 #   Ende:   docker compose down
+# Die Images baut GitHub (.github/workflows/boptest-images.yml), sie werden nur heruntergeladen.
+# Klappt das nicht, baut Docker sie selbst aus boptest/.
 # Quelle: ibpsa/project1-boptest, Commit cd83b213, nur Testfall bestest_hydronic_heat_pump.
 # Die Zugangsdaten sind die Platzhalter aus BOPTEST und gelten nur lokal.
 name: boptest
@@ -21,6 +23,7 @@ x-umgebung: &umgebung
 
 services:
   web:                                  # API, mit der die Notebooks sprechen
+    image: ghcr.io/florianzierer/rl-projektgruppe-g-web:cd83b213
     build:
       context: ./boptest
       dockerfile: service/web/Dockerfile
@@ -36,6 +39,8 @@ services:
     depends_on: [redis, worker, mc]
 
   worker:                               # rechnet die Simulation, 1 Test pro Worker
+    image: ghcr.io/florianzierer/rl-projektgruppe-g-worker:cd83b213
+    platform: linux/amd64               # das Gebäudemodell gibt es nur für x86
     build:
       context: ./boptest
       dockerfile: service/worker/Dockerfile
@@ -45,6 +50,7 @@ services:
     depends_on: [redis, mc]
 
   provision:                            # lädt den Testfall hoch und beendet sich dann
+    image: ghcr.io/florianzierer/rl-projektgruppe-g-provision:cd83b213
     build: ./boptest/service/provision
     environment:
       <<: *umgebung
@@ -57,6 +63,7 @@ services:
     image: docker.io/library/redis:latest
 
   minio:                                # Dateispeicher
+    image: ghcr.io/florianzierer/rl-projektgruppe-g-minio:cd83b213
     build:
       context: ./boptest
       dockerfile: service/minio/Dockerfile.minio
@@ -66,6 +73,7 @@ services:
       MINIO_ROOT_PASSWORD: password
 
   mc:                                   # richtet den Dateispeicher ein und beendet sich dann
+    image: ghcr.io/florianzierer/rl-projektgruppe-g-mc:cd83b213
     build:
       context: ./boptest
       dockerfile: service/minio/Dockerfile.mc

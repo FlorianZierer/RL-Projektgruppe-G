@@ -1,0 +1,45 @@
+# Baut die BOPTEST-Images einmal für alle und legt sie in der GitHub Container Registry ab.
+# Läuft, wenn sich boptest/ ändert, oder von Hand: Actions -> BOPTEST-Images -> Run workflow
+name: BOPTEST-Images
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - boptest/**
+      - .github/workflows/boptest-images.yml
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: web, context: boptest, file: boptest/service/web/Dockerfile, platforms: "linux/amd64,linux/arm64" }
+          - { name: provision, context: boptest/service/provision, file: boptest/service/provision/Dockerfile, platforms: "linux/amd64,linux/arm64" }
+          - { name: minio, context: boptest, file: boptest/service/minio/Dockerfile.minio, platforms: "linux/amd64,linux/arm64" }
+          - { name: mc, context: boptest, file: boptest/service/minio/Dockerfile.mc, platforms: "linux/amd64,linux/arm64" }
+          # Das Gebäudemodell (FMU) gibt es nur für x86
+          - { name: worker, context: boptest, file: boptest/service/worker/Dockerfile, platforms: linux/amd64 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.file }}
+          platforms: ${{ matrix.platforms }}
+          push: true
+          tags: ghcr.io/florianzierer/rl-projektgruppe-g-${{ matrix.name }}:cd83b213
