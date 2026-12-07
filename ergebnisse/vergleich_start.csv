@@ -1,0 +1,15 @@
+Regler,Periode,Diskomfort [K·h],Kosten [€/m²],Energie [kWh/m²],Spitzenlast [W/m²],Score J [€]
+B0 Baseline,peak_heat_day,8.382,0.909,3.478,18.913,258.285
+B0 Baseline,typical_heat_day,9.446,0.413,1.773,16.492,173.666
+B0 Baseline,val_kalt,9.198,0.884,3.585,18.659,261.651
+B0 Baseline,val_mild,6.842,0.606,2.565,16.213,184.714
+B1 Regel,val_kalt,0.967,0.789,3.227,22.095,161.188
+B1 Regel,val_mild,2.894,0.471,2.039,21.31,119.347
+B1 Regel,peak_heat_day,1.059,0.799,3.103,21.237,163.939
+B1 Regel,typical_heat_day,11.507,0.379,1.679,20.522,187.857
+R0 nach 5 Schritten,val_kalt,451.748,0.91,3.662,18.489,4692.142
+R0 nach 5 Schritten,val_mild,238.707,0.882,3.722,12.362,2556.336
+BOPTEST-Gym DQN_B (Lit.),peak_heat_day,53.398,0.789,3.02,,685.438
+BOPTEST-Gym DQN_B (Lit.),typical_heat_day,306.708,0.498,2.151,,3162.783
+BOPTEST-Gym DQN_C (Lit.),peak_heat_day,7.168,0.826,3.146,,230.22
+BOPTEST-Gym DQN_C (Lit.),typical_heat_day,34.087,0.407,1.774,,419.003
