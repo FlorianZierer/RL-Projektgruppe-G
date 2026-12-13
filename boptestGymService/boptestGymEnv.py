@@ -135,6 +135,7 @@ class BoptestGymEnv(gym.Env):
         '''
         
         super(BoptestGymEnv, self).__init__()
+        self.http = requests.Session()
         
         self.url                = url
         self.testcase           = testcase
@@ -167,23 +168,23 @@ class BoptestGymEnv(gym.Env):
         # Get testid for the particular testcase
         # Check if already started a test case and stop it if so before starting another
         try:
-            requests.put('{0}/stop/{1}'.format(url, self.testid))
+            self.http.put('{0}/stop/{1}'.format(url, self.testid))
         except:
             pass
         # Select and start a new test case
-        self.testid = requests.post('{0}/testcases/{1}/select'.format(url, testcase)).json()['testid']
+        self.testid = self.http.post('{0}/testcases/{1}/select'.format(url, testcase)).json()['testid']
         # Test case name
-        self.name = requests.get('{0}/name/{1}'.format(url, self.testid)).json()['payload']
+        self.name = self.http.get('{0}/name/{1}'.format(url, self.testid)).json()['payload']
         # Measurements available
-        self.all_measurement_vars = requests.get('{0}/measurements/{1}'.format(url, self.testid)).json()['payload']
+        self.all_measurement_vars = self.http.get('{0}/measurements/{1}'.format(url, self.testid)).json()['payload']
         # Predictive variables available
-        self.all_predictive_vars = requests.get('{0}/forecast_points/{1}'.format(url, self.testid)).json()['payload']
+        self.all_predictive_vars = self.http.get('{0}/forecast_points/{1}'.format(url, self.testid)).json()['payload']
         # Inputs available
-        self.all_input_vars = requests.get('{0}/inputs/{1}'.format(url, self.testid)).json()['payload']
+        self.all_input_vars = self.http.get('{0}/inputs/{1}'.format(url, self.testid)).json()['payload']
         # Default simulation step
-        self.step_def = requests.get('{0}/step/{1}'.format(url, self.testid)).json()['payload']
+        self.step_def = self.http.get('{0}/step/{1}'.format(url, self.testid)).json()['payload']
         # Default scenario
-        self.scenario_def = requests.get('{0}/scenario/{1}'.format(url, self.testid)).json()['payload']
+        self.scenario_def = self.http.get('{0}/scenario/{1}'.format(url, self.testid)).json()['payload']
         
         #=============================================================
         # Define observation space
@@ -482,15 +483,15 @@ class BoptestGymEnv(gym.Env):
             self.start_time = find_start_time()
         
         # Initialize the building simulation
-        res = requests.put('{0}/initialize/{1}'.format(self.url,self.testid),
+        res = self.http.put('{0}/initialize/{1}'.format(self.url,self.testid),
                            json={'start_time':int(self.start_time),
                                  'warmup_period':int(self.warmup_period)}).json()['payload']
         
         # Set simulation step
-        requests.put('{0}/step/{1}'.format(self.url,self.testid), json={'step':int(self.step_period)})
+        self.http.put('{0}/step/{1}'.format(self.url,self.testid), json={'step':int(self.step_period)})
         
         # Set BOPTEST scenario
-        requests.put('{0}/scenario/{1}'.format(self.url,self.testid), json=self.scenario)
+        self.http.put('{0}/scenario/{1}'.format(self.url,self.testid), json=self.scenario)
         
         # Initialize objective integrand
         self.objective_integrand = 0.
@@ -511,7 +512,7 @@ class BoptestGymEnv(gym.Env):
 
         '''
 
-        requests.put('{0}/stop/{1}'.format(self.url, self.testid))
+        self.http.put('{0}/stop/{1}'.format(self.url, self.testid))
 
     def stop(self):
         '''
@@ -519,7 +520,7 @@ class BoptestGymEnv(gym.Env):
 
         '''
 
-        requests.put('{0}/stop/{1}'.format(self.url, self.testid))
+        self.http.put('{0}/stop/{1}'.format(self.url, self.testid))
 
     def step(self, action):
         '''
@@ -571,7 +572,7 @@ class BoptestGymEnv(gym.Env):
             u[act.replace('_u','_activate')] = float(1)
                 
         # Advance a BOPTEST simulation
-        res = requests.post('{0}/advance/{1}'.format(self.url,self.testid), json=u).json()['payload']
+        res = self.http.post('{0}/advance/{1}'.format(self.url,self.testid), json=u).json()['payload']
         
         # Compute reward of this (state-action-state') tuple
         reward = self.get_reward()
@@ -614,7 +615,7 @@ class BoptestGymEnv(gym.Env):
             plot_results(self, self.episode_rewards, log_dir=self.log_dir)
 
     def close(self):
-        pass
+        self.http.close()
     
     def get_reward(self):
         '''
@@ -646,7 +647,7 @@ class BoptestGymEnv(gym.Env):
         w = 1
         
         # Compute BOPTEST core kpis
-        kpis = requests.get('{0}/kpi/{1}'.format(self.url,self.testid)).json()['payload']
+        kpis = self.http.get('{0}/kpi/{1}'.format(self.url,self.testid)).json()['payload']
         
         # Calculate objective integrand function at this point
         objective_integrand = kpis['cost_tot'] + w*kpis['tdis_tot']
@@ -744,7 +745,7 @@ class BoptestGymEnv(gym.Env):
         if self.is_regressive:
             regr_index = res['time']-self.step_period*np.arange(1,self.regr_n+1)
             for var in self.regressive_vars:
-                res_var = requests.put('{0}/results/{1}'.format(self.url, self.testid), 
+                res_var = self.http.put('{0}/results/{1}'.format(self.url, self.testid), 
                                        json={'point_names':[var],
                                              'start_time':int(regr_index[-1]), 
                                              'final_time':int(regr_index[0])}).json()['payload']
@@ -760,7 +761,7 @@ class BoptestGymEnv(gym.Env):
 
         # Get predictions if this is a predictive agent. 
         if self.is_predictive:
-            predictions = requests.put('{0}/forecast/{1}'.format(self.url, self.testid), 
+            predictions = self.http.put('{0}/forecast/{1}'.format(self.url, self.testid), 
                                        json={'point_names': self.predictive_vars,
                                              'horizon':     int(self.predictive_period),
                                              'interval':    int(self.step_period)}).json()['payload']
@@ -781,7 +782,7 @@ class BoptestGymEnv(gym.Env):
         '''
         
         # Compute BOPTEST core kpis
-        kpis = requests.get('{0}/kpi/{1}'.format(self.url, self.testid)).json()['payload']
+        kpis = self.http.get('{0}/kpi/{1}'.format(self.url, self.testid)).json()['payload']
         
         return kpis
     
@@ -1274,7 +1275,7 @@ class BoptestGymEnvRewardClipping(BoptestGymEnv):
         '''
         
         # Compute BOPTEST core kpis
-        kpis = requests.get('{0}/kpi/{1}'.format(self.url, self.testid)).json()['payload']
+        kpis = self.http.get('{0}/kpi/{1}'.format(self.url, self.testid)).json()['payload']
         
         # Calculate objective integrand function at this point
         objective_integrand = kpis['cost_tot'] + kpis['tdis_tot']
@@ -1311,7 +1312,7 @@ class BoptestGymEnvRewardWeightCost(BoptestGymEnv):
         w = 0.1
         
         # Compute BOPTEST core kpis
-        kpis = requests.get('{0}/kpi/{1}'.format(self.url, self.testid)).json()['payload']
+        kpis = self.http.get('{0}/kpi/{1}'.format(self.url, self.testid)).json()['payload']
         
         # Calculate objective integrand function at this point
         objective_integrand = kpis['cost_tot'] + w*kpis['tdis_tot']
@@ -1345,7 +1346,7 @@ class BoptestGymEnvRewardWeightDiscomfort(BoptestGymEnv):
         w = 10
         
         # Compute BOPTEST core kpis
-        kpis = requests.get('{0}/kpi/{1}'.format(self.url, self.testid)).json()['payload']
+        kpis = self.http.get('{0}/kpi/{1}'.format(self.url, self.testid)).json()['payload']
         
         # Calculate objective integrand function at this point
         objective_integrand = kpis['cost_tot'] + w*kpis['tdis_tot']
