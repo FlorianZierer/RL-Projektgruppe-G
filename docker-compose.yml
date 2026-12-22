@@ -9,7 +9,7 @@ name: boptest
 
 x-umgebung: &umgebung
   NODE_ENV: production
-  BOPTEST_TIMEOUT: "900"                # Sekunden ohne Anfrage, bis ein Test endet
+  BOPTEST_TIMEOUT: "43200"              # 12 h ohne Anfrage; Puffer für lange lokale Unterbrechungen
   BOPTEST_LOGLEVEL: INFO
   BOPTEST_REDIS_HOST: redis
   BOPTEST_INTERNAL_S3_URL: http://minio:9000
@@ -45,7 +45,7 @@ services:
       context: ./boptest
       dockerfile: service/worker/Dockerfile
     deploy:
-      replicas: 2
+      replicas: 4
     environment: *umgebung
     depends_on: [redis, mc]
 

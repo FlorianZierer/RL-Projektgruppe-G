@@ -14,3 +14,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+# Lokal erzeugte Trainingsdaten, Modelle, Logs und Notebook-Sicherungen
+/ergebnisse/
+
+# Lokaler Zustand der pausierten SAC-Prozesse
+/.sac_pause.json
