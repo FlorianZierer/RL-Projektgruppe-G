@@ -1,0 +1,10 @@
+name,hp_name,seed,dauer_s,steps,status,ordner
+EXPL_BASE_seed3,EXPL_BASE,3,39698.38666558266,100000,completed,ergebnisse\dqn_tuning_round5\EXPL_BASE_seed3
+EXPL_BASE_seed1,EXPL_BASE,1,39717.40765571594,100000,completed,ergebnisse\dqn_tuning_round5\EXPL_BASE_seed1
+EXPL_LARGE_seed3,EXPL_LARGE,3,39760.18716979027,100000,completed,ergebnisse\dqn_tuning_round5\EXPL_LARGE_seed3
+EXPL_LARGE_seed2,EXPL_LARGE,2,39778.962844610214,100000,completed,ergebnisse\dqn_tuning_round5\EXPL_LARGE_seed2
+EXPL_DEEP_seed2,EXPL_DEEP,2,39819.360995054245,100000,completed,ergebnisse\dqn_tuning_round5\EXPL_DEEP_seed2
+EXPL_BASE_seed2,EXPL_BASE,2,39841.21106505394,100000,completed,ergebnisse\dqn_tuning_round5\EXPL_BASE_seed2
+EXPL_DEEP_seed1,EXPL_DEEP,1,39850.083974123,100000,completed,ergebnisse\dqn_tuning_round5\EXPL_DEEP_seed1
+EXPL_LARGE_seed1,EXPL_LARGE,1,39853.6329665184,100000,completed,ergebnisse\dqn_tuning_round5\EXPL_LARGE_seed1
+EXPL_DEEP_seed3,EXPL_DEEP,3,39883.58902335167,100000,completed,ergebnisse\dqn_tuning_round5\EXPL_DEEP_seed3

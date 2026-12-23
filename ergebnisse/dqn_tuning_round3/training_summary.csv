@@ -1,0 +1,16 @@
+name,hp_name,seed,dauer_s,steps,status,ordner
+NN_SMALL_seed3,NN_SMALL,3,38585.02196311951,100000,completed,ergebnisse\dqn_tuning_round3\NN_SMALL_seed3
+NN_SMALL_seed1,NN_SMALL,1,38678.915187358856,100000,completed,ergebnisse\dqn_tuning_round3\NN_SMALL_seed1
+TARGET_500_seed1,TARGET_500,1,38886.304099559784,100000,completed,ergebnisse\dqn_tuning_round3\TARGET_500_seed1
+NN_SMALL_seed2,NN_SMALL,2,39009.20369267464,100000,completed,ergebnisse\dqn_tuning_round3\NN_SMALL_seed2
+NN_LARGE_seed3,NN_LARGE,3,39031.175567150116,100000,completed,ergebnisse\dqn_tuning_round3\NN_LARGE_seed3
+TARGET_500_seed2,TARGET_500,2,39383.004085063934,100000,completed,ergebnisse\dqn_tuning_round3\TARGET_500_seed2
+REF_seed3,REF,3,39387.82458424568,100000,completed,ergebnisse\dqn_tuning_round3\REF_seed3
+REF_seed2,REF,2,39475.61624097824,100000,completed,ergebnisse\dqn_tuning_round3\REF_seed2
+TARGET_5000_seed1,TARGET_5000,1,39549.52192258835,100000,completed,ergebnisse\dqn_tuning_round3\TARGET_5000_seed1
+REF_seed1,REF,1,39578.2786693573,100000,completed,ergebnisse\dqn_tuning_round3\REF_seed1
+NN_LARGE_seed2,NN_LARGE,2,39593.614540576935,100000,completed,ergebnisse\dqn_tuning_round3\NN_LARGE_seed2
+TARGET_5000_seed3,TARGET_5000,3,39596.938076496124,100000,completed,ergebnisse\dqn_tuning_round3\TARGET_5000_seed3
+NN_DEEP_seed2,NN_DEEP,2,39665.88926529884,100000,completed,ergebnisse\dqn_tuning_round3\NN_DEEP_seed2
+NN_DEEP_seed3,NN_DEEP,3,39723.20109009743,100000,completed,ergebnisse\dqn_tuning_round3\NN_DEEP_seed3
+NN_LARGE_seed1,NN_LARGE,1,39779.945788145065,100000,completed,ergebnisse\dqn_tuning_round3\NN_LARGE_seed1

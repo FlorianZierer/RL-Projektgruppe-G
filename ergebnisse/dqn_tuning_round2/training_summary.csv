@@ -1,0 +1,16 @@
+name,hp_name,seed,dauer_s,steps,status,ordner
+G0995_seed1,G0995,1,34522.47833800316,100000,completed,ergebnisse\dqn_tuning_round2\G0995_seed1
+G0995_seed2,G0995,2,34656.515921115875,100000,completed,ergebnisse\dqn_tuning_round2\G0995_seed2
+G095_seed2,G095,2,34740.37692737579,100000,completed,ergebnisse\dqn_tuning_round2\G095_seed2
+G0995_seed3,G0995,3,34763.3557908535,100000,completed,ergebnisse\dqn_tuning_round2\G0995_seed3
+G095_seed1,G095,1,34886.596824645996,100000,completed,ergebnisse\dqn_tuning_round2\G095_seed1
+G095_seed3,G095,3,35007.97258925438,100000,completed,ergebnisse\dqn_tuning_round2\G095_seed3
+G095_H3_seed2,G095_H3,2,35835.02772521973,100000,completed,ergebnisse\dqn_tuning_round2\G095_H3_seed2
+G0995_H3_seed1,G0995_H3,1,36175.28829789162,100000,completed,ergebnisse\dqn_tuning_round2\G0995_H3_seed1
+G099_H3_seed3,G099_H3,3,36177.66057944298,100000,completed,ergebnisse\dqn_tuning_round2\G099_H3_seed3
+G099_H3_seed1,G099_H3,1,36189.907829761505,100000,completed,ergebnisse\dqn_tuning_round2\G099_H3_seed1
+G095_H3_seed3,G095_H3,3,36217.74834680557,100000,completed,ergebnisse\dqn_tuning_round2\G095_H3_seed3
+G099_H3_seed2,G099_H3,2,36330.29510331154,100000,completed,ergebnisse\dqn_tuning_round2\G099_H3_seed2
+G095_H3_seed1,G095_H3,1,36343.84982204437,100000,completed,ergebnisse\dqn_tuning_round2\G095_H3_seed1
+G0995_H3_seed2,G0995_H3,2,36355.41326355934,100000,completed,ergebnisse\dqn_tuning_round2\G0995_H3_seed2
+G0995_H3_seed3,G0995_H3,3,36477.30910730362,100000,completed,ergebnisse\dqn_tuning_round2\G0995_H3_seed3

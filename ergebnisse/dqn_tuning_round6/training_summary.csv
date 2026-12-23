@@ -1,0 +1,13 @@
+name,hp_name,seed,dauer_s,steps,status,ordner
+BS_256_UI5_seed3,BS_256_UI5,3,28869.557795763016,80000,completed,ergebnisse\dqn_tuning_round6\BS_256_UI5_seed3
+BS_512_UI5_seed2,BS_512_UI5,2,29285.32726955414,80000,completed,ergebnisse\dqn_tuning_round6\BS_512_UI5_seed2
+BS_256_UI5_seed2,BS_256_UI5,2,29335.604004859924,80000,completed,ergebnisse\dqn_tuning_round6\BS_256_UI5_seed2
+BS_256_UI5_seed1,BS_256_UI5,1,29363.795429944992,80000,completed,ergebnisse\dqn_tuning_round6\BS_256_UI5_seed1
+BS_512_UI2_seed1,BS_512_UI2,1,29382.265979528427,80000,completed,ergebnisse\dqn_tuning_round6\BS_512_UI2_seed1
+BS_512_UI2_seed3,BS_512_UI2,3,29407.494518756866,80000,completed,ergebnisse\dqn_tuning_round6\BS_512_UI2_seed3
+BS_512_UI5_seed3,BS_512_UI5,3,29448.01504588127,80000,completed,ergebnisse\dqn_tuning_round6\BS_512_UI5_seed3
+BS_256_UI2_seed3,BS_256_UI2,3,29450.439931869507,80000,completed,ergebnisse\dqn_tuning_round6\BS_256_UI2_seed3
+BS_256_UI2_seed1,BS_256_UI2,1,29507.50987458229,80000,completed,ergebnisse\dqn_tuning_round6\BS_256_UI2_seed1
+BS_512_UI5_seed1,BS_512_UI5,1,29509.24711418152,80000,completed,ergebnisse\dqn_tuning_round6\BS_512_UI5_seed1
+BS_256_UI2_seed2,BS_256_UI2,2,29563.7736723423,80000,completed,ergebnisse\dqn_tuning_round6\BS_256_UI2_seed2
+BS_512_UI2_seed2,BS_512_UI2,2,29618.613347530365,80000,completed,ergebnisse\dqn_tuning_round6\BS_512_UI2_seed2

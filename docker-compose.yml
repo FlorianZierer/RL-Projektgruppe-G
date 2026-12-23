@@ -45,7 +45,7 @@ services:
       context: ./boptest
       dockerfile: service/worker/Dockerfile
     deploy:
-      replicas: 16
+      replicas: 18
     environment: *umgebung
     depends_on: [redis, mc]
 

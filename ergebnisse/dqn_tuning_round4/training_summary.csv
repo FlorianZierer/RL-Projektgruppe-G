@@ -1,0 +1,10 @@
+name,hp_name,seed,dauer_s,steps,status,ordner
+BEST_DEEP_seed1,BEST_DEEP,1,33876.367273807526,100000,completed,ergebnisse\dqn_tuning_round4\BEST_DEEP_seed1
+BEST_BASE_seed1,BEST_BASE,1,33952.92554330826,100000,completed,ergebnisse\dqn_tuning_round4\BEST_BASE_seed1
+BEST_DEEP_seed2,BEST_DEEP,2,34043.876614809036,100000,completed,ergebnisse\dqn_tuning_round4\BEST_DEEP_seed2
+BEST_DEEP_seed3,BEST_DEEP,3,34092.47107958794,100000,completed,ergebnisse\dqn_tuning_round4\BEST_DEEP_seed3
+BEST_LARGE_seed3,BEST_LARGE,3,34124.78964972496,100000,completed,ergebnisse\dqn_tuning_round4\BEST_LARGE_seed3
+BEST_BASE_seed3,BEST_BASE,3,34383.571559906006,100000,completed,ergebnisse\dqn_tuning_round4\BEST_BASE_seed3
+BEST_LARGE_seed1,BEST_LARGE,1,34485.0252904892,100000,completed,ergebnisse\dqn_tuning_round4\BEST_LARGE_seed1
+BEST_LARGE_seed2,BEST_LARGE,2,34495.45089292526,100000,completed,ergebnisse\dqn_tuning_round4\BEST_LARGE_seed2
+BEST_BASE_seed2,BEST_BASE,2,34523.31230068207,100000,completed,ergebnisse\dqn_tuning_round4\BEST_BASE_seed2

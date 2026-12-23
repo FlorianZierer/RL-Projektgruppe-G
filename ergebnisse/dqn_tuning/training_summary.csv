@@ -1,0 +1,13 @@
+name,hp_name,seed,dauer_s,steps,ordner
+LR_HIGH_seed3,LR_HIGH,3,35972.309225559235,100000,ergebnisse\dqn_tuning\LR_HIGH_seed3
+LR_LOW_seed3,LR_LOW,3,35974.07026553154,100000,ergebnisse\dqn_tuning\LR_LOW_seed3
+LR_HIGH_seed2,LR_HIGH,2,36056.960815906525,100000,ergebnisse\dqn_tuning\LR_HIGH_seed2
+LR_LOW_seed1,LR_LOW,1,36302.95009660721,100000,ergebnisse\dqn_tuning\LR_LOW_seed1
+REF_seed3,REF,3,36430.077193021774,100000,ergebnisse\dqn_tuning\REF_seed3
+LR_HIGH_seed1,LR_HIGH,1,36432.270169734955,100000,ergebnisse\dqn_tuning\LR_HIGH_seed1
+LR_LOW_seed2,LR_LOW,2,36482.22568011284,100000,ergebnisse\dqn_tuning\LR_LOW_seed2
+REF_seed2,REF,2,36540.43507552147,100000,ergebnisse\dqn_tuning\REF_seed2
+EXP_LONG_seed1,EXP_LONG,1,36606.091841220856,100000,ergebnisse\dqn_tuning\EXP_LONG_seed1
+REF_seed1,REF,1,36609.31502151489,100000,ergebnisse\dqn_tuning\REF_seed1
+EXP_LONG_seed2,EXP_LONG,2,36609.6793179512,100000,ergebnisse\dqn_tuning\EXP_LONG_seed2
+EXP_LONG_seed3,EXP_LONG,3,36628.605978012085,100000,ergebnisse\dqn_tuning\EXP_LONG_seed3
