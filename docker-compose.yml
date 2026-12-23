@@ -27,6 +27,7 @@ services:
     build:
       context: ./boptest
       dockerfile: service/web/Dockerfile
+    restart: on-failure                 # startet manchmal vor redis und stürzt dann ab
     ports:
       - "127.0.0.1:8000:8000"
     environment:
